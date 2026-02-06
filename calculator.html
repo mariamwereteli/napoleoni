@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calc-box" id="calc-box">
+        <div id="commentary" style="color: #ff4d6d; margin-bottom: 10px; font-size: 14px;">Check the answer here!</div>
+        <div class="screen" style="background: #222; color: #ff4d6d; padding: 25px; border-radius: 10px; min-height: 100px; font-family: 'Courier New', monospace;">
+            <div id="math-area">
+                <div id="q" style="font-size: 18px;">2 + 2</div>
+                <div id="res" style="font-size: 28px;">?</div>
+            </div>
+            <div id="love-msg" style="display:none; color: white; font-size: 16px;">It's infinite! just like my love for you! ❤️</div>
+        </div>
+        <button id="calc-btn" style="background: #ff4d6d; color: white; width: 100%; padding: 18px; border-radius: 12px; border: none; margin-top: 20px; font-weight: bold; cursor: pointer;">CHECK ANSWER</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const steps = [
+            {q: "2 + 2", a: "4", c: "Starting easy..."},
+            {q: "√144", a: "12", c: "You're smart!"},
+            {q: "lim(x→0⁺) 1/x", a: "∞", c: "Wait, check this one..."}
+        ];
+        let step = 0;
+        const btn = document.getElementById('calc-btn');
+        const qText = document.getElementById('q');
+        const rText = document.getElementById('res');
+        const commText = document.getElementById('commentary');
+        const box = document.getElementById('calc-box');
+
+        btn.addEventListener('click', () => {
+            rText.innerText = steps[step].a;
+            box.classList.add('shake');
+            setTimeout(() => box.classList.remove('shake'), 300);
+
+            if (steps[step].a === "∞") {
+                setTimeout(() => {
+                    document.getElementById('math-area').style.display = "none";
+                    document.getElementById('love-msg').style.display = "block";
+                    btn.innerText = "WAIT A SECOND...";
+                    setTimeout(() => { window.location.href = "index.html"; }, 3000);
+                }, 800);
+            } else {
+                setTimeout(() => {
+                    step++;
+                    qText.innerText = steps[step].q;
+                    rText.innerText = "?";
+                    commText.innerText = steps[step].c;
+                }, 1000);
+            }
+        });
+
+        
+    </script>
+</body>
+</html>

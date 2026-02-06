@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background-color: #fff5f5; padding: 20px; box-sizing: border-box; }
+        .quiz-container {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border: 4px solid #ff4d6d;
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        .question-text { font-size: 20px; min-height: 60px; margin-bottom: 20px; color: #333; }
+        .reaction-text { font-size: 18px; color: #ff4d6d; font-weight: bold; min-height: 50px; margin: 15px 0; }
+        .options-grid { display: grid; gap: 10px; }
+        .option-btn {
+            background: #fdf2f4;
+            border: 2px solid #ff4d6d;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Pixelify Sans', sans-serif;
+            transition: 0.2s;
+        }
+        .option-btn:active { background: #ff4d6d; color: white; }
+        #next-btn {
+            background: #ff4d6d;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            width: 100%;
+            margin-top: 10px;
+            display: none; /* Hidden until they answer */
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div id="question" class="question-text">Hi Skvincha! Ready for a super serious quiz?</div>
+    <div class="options-grid" id="options">
+        <button class="option-btn" onclick="handleAnswer('Yes!')">I was born ready</button>
+        <button class="option-btn" onclick="handleAnswer('Maybe...')">Wait, is it hard?</button>
+    </div>
+    <div id="reaction" class="reaction-text"></div>
+    <button id="next-btn" onclick="nextQuestion()">Next Question ➡️</button>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+    let step = 0;
+    const questions = [
+        {
+            q: "Who is the most attractive person in this relationship?",
+            options: ["Definitely me", "Obviously you", "Both of us (correct)"],
+            reaction: "They're more like facts. 😎"
+        },
+        {
+            q: "Fun Fact: Sea otters hold hands when they sleep. Did you know that?",
+            options: ["Yes, so cute!", "No way!", "Can we do that?"],
+            reaction: "We should definitely try it. 🦦"
+        },
+        {
+            q: "Are you a parking ticket?",
+            options: ["What?", "No, why?", "Maybe..."],
+            reaction: "Because you've got FINE written all over you. <br><br> Rizz? 🫥"
+        },
+        {
+            q: "If you were a triangle, which one would you be?",
+            options: ["Right", "Equilateral", "Isosceles"],
+            reaction: "Wrong. You'd be an acute one. 😉"
+        },
+        {
+            q: "I'm not a photographer, but...",
+            options: ["But what?", "You're bad at it?", "Oh no..."],
+            reaction: "...I can definitely picture us together. <br><br> Rizz again??"
+        },
+        {
+            q: "Did it hurt when you fell from the vending machine?",
+            options: ["The vending machine?", "I didn't fall?", "Ouch?"],
+            reaction: "Because you're a snack. 🥨 <br><br> I'm getting good at this 😎"
+        },
+        {
+            q: "Last one: Will you help me with my math homework?",
+            options: ["Sure!", "I guess...", "Only if I get a kiss (SOMEDAY) "],
+            reaction: "Yay! It's just a few easy problems. I'll open the calculator..."
+        }
+    ];
+
+    const qDiv = document.getElementById('question');
+    const optDiv = document.getElementById('options');
+    const reactDiv = document.getElementById('reaction');
+    const nextBtn = document.getElementById('next-btn');
+
+    function handleAnswer(choice) {
+        // Show the reaction
+        reactDiv.innerHTML = questions[step].reaction;
+        // Show the Next button
+        nextBtn.style.display = "block";
+        // Disable option buttons so they can't spam
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach(b => b.disabled = true);
+    }
+
+    function nextQuestion() {
+        step++;
+        if (step < questions.length) {
+            // Reset for next question
+            qDiv.innerHTML = questions[step].q;
+            reactDiv.innerHTML = "";
+            nextBtn.style.display = "none";
+            
+            // Update buttons
+            optDiv.innerHTML = "";
+            questions[step].options.forEach(opt => {
+                const b = document.createElement('button');
+                b.className = 'option-btn';
+                b.innerHTML = opt;
+                b.onclick = () => handleAnswer(opt);
+                optDiv.appendChild(b);
+            });
+        } else {
+            // GO TO CALCULATOR
+            window.location.href = "calculator.html";
+        }
+    }
+</script>
+</body>
+</html>
